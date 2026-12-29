@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-canvas: #F5F2E9;
+    --bg-surface: #FFFFFF;
+    --text-primary: #17251D;
+    --text-secondary: #647067;
+    --border-hairline: #E1E6DC;
+  }
+
+  .dark {
+    --bg-canvas: #101A14;
+    --bg-surface: #16241C;
+    --text-primary: #EEF2EC;
+    --text-secondary: #9BB0A3;
+    --border-hairline: #26382E;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: Inter, "Noto Sans Gujarati", "Noto Sans Devanagari", system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: "Space Grotesk", "Noto Sans Gujarati", "Noto Sans Devanagari", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono-num {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #738A52;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .ft-panel {
+    @apply bg-surface dark:bg-darksurface border border-line dark:border-darkline rounded-md;
+  }
+
+  .ft-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-forest text-white hover:bg-forest-deep font-medium text-sm px-4 py-2.5 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .ft-btn-accent {
+    @apply inline-flex items-center justify-center gap-2 bg-lime text-forest hover:brightness-95 font-semibold text-sm px-4 py-2.5 rounded-md transition-all disabled:opacity-50;
+  }
+
+  .ft-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-surface dark:bg-darksurface text-ink dark:text-[#EEF2EC] border border-line dark:border-darkline hover:bg-sand dark:hover:bg-[#1D2E24] font-medium text-sm px-4 py-2.5 rounded-md transition-colors disabled:opacity-50;
+  }
+
+  .ft-input {
+    @apply w-full bg-surface dark:bg-darkbg border border-line dark:border-darkline rounded-md px-3 py-2 text-sm text-ink dark:text-[#EEF2EC] placeholder:text-muted focus:border-forest dark:focus:border-lime focus:outline-none transition-colors;
+  }
+
+  .ft-label {
+    @apply block text-xs font-medium uppercase tracking-wider text-muted dark:text-[#9BB0A3] mb-1.5;
+  }
+
+  .ft-badge {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider rounded-sm border;
+  }
+}
+
+/* Subtle dot-grid texture for the 2D farm builder canvas (solid colors only) */
+.ft-grid-canvas {
+  background-color: #EFECE1;
+  background-image: radial-gradient(#C5CCB9 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .ft-grid-canvas {
+  background-color: #132018;
+  background-image: radial-gradient(#263B2F 1px, transparent 1px);
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.9; }
+  70% { transform: scale(1.7); opacity: 0; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+.ft-pulse-dot {
+  position: relative;
+}
+
+.ft-pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: pulseRing 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-pulse-dot::after {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "farmtwin-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FarmTwin - Intelligent Digital Farm Simulator (MERN + TypeScript Monorepo)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:packages": "npm run build -w @farmtwin/shared-types && npm run build -w @farmtwin/validation && npm run build -w @farmtwin/simulation-engine",
+    "build": "npm run build:packages && npm run build -w @farmtwin/api && npm run build -w @farmtwin/web",
+    "dev:api": "npm run dev -w @farmtwin/api",
+    "dev:web": "npm run dev -w @farmtwin/web",
+    "test": "npm run test -w @farmtwin/simulation-engine && npm run test -w @farmtwin/api && npm run test -w @farmtwin/web",
+    "seed": "npm run seed -w @farmtwin/api",
+    "typecheck": "npm run typecheck -w @farmtwin/shared-types && npm run typecheck -w @farmtwin/validation && npm run typecheck -w @farmtwin/simulation-engine && npm run typecheck -w @farmtwin/api && npm run typecheck -w @farmtwin/web"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
